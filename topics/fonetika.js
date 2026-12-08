@@ -71,7 +71,7 @@ window.registerTopic({
             <div class="box-title">Оглушение (звонкий → глухой)</div>
             <p style="margin: 0 0 6px; font-size: 14px;">На конце слова или перед глухим согласным:</p>
             <p style="margin: 0 0 6px; font-size: 14px;"><em class="recall">нож [нош], берег [б'эр'ик], сказка [скаска]</em></p>
-            <p style="margin: 0; font-size: 13px; color: var(--color-muted);"><strong>Важно:</strong> парные звонкие не встречаются на конце слова!</p>
+            <p style="margin: 0; font-size: 13px; color: var(--text-muted);"><strong>Важно:</strong> парные звонкие не встречаются на конце слова!</p>
           </div>
           <div class="box-green">
             <div class="box-title">Озвончение (глухой → звонкий)</div>
@@ -122,7 +122,7 @@ window.registerTopic({
           </div>
           <div class="subcard">
             <div class="subcard-title">Разделительный твёрдый знак (Ъ)</div>
-            <p style="margin: 0; color: var(--color-ink-2); font-size: 14px;">
+            <p style="margin: 0; color: var(--text-body); font-size: 14px;">
               Пишется <strong>после приставки</strong> перед гласными <strong class="recall">е, ё, ю, я</strong> или в сложных словах с <strong class="recall">двух-, трёх-, четырёх-</strong>:<br>
               <em>объявление, двухъярусный</em>.
             </p>
@@ -140,11 +140,11 @@ window.registerTopic({
         <div class="grid-2" style="margin-bottom: 16px;">
           <div class="subcard">
             <div class="subcard-title">Открытый слог</div>
-            <p style="margin: 0; color: var(--color-ink-2);">Оканчивается на <strong>гласный звук</strong>: <em class="recall">мо-ре</em> (2 открытых).</p>
+            <p style="margin: 0; color: var(--text-body);">Оканчивается на <strong>гласный звук</strong>: <em class="recall">мо-ре</em> (2 открытых).</p>
           </div>
           <div class="subcard">
             <div class="subcard-title">Закрытый слог</div>
-            <p style="margin: 0; color: var(--color-ink-2);">Оканчивается на <strong>согласный звук</strong>: <em class="recall">кар-ти-на</em> (1-й закрытый, 2-й и 3-й открытые).</p>
+            <p style="margin: 0; color: var(--text-body);">Оканчивается на <strong>согласный звук</strong>: <em class="recall">кар-ти-на</em> (1-й закрытый, 2-й и 3-й открытые).</p>
           </div>
         </div>
 

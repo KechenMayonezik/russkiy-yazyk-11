@@ -127,7 +127,7 @@ window.registerTopic({
           <div class="subcard">
             <div class="subcard-title">Превосходная степень</div>
             <p style="margin-bottom: 8px;">Имеет <strong>только составную</strong> форму:</p>
-            <p style="margin: 0; color: var(--color-ink-2);">простая сравн. степень + <strong class="recall">всех / всего</strong>:<br><em><span class="recall">дальше всех, лучше всего</span></em></p>
+            <p style="margin: 0; color: var(--text-body);">простая сравн. степень + <strong class="recall">всех / всего</strong>:<br><em><span class="recall">дальше всех, лучше всего</span></em></p>
           </div>
         </div>
 
@@ -153,7 +153,7 @@ window.registerTopic({
       html: `
         <h3>1. Н и НН в наречиях на -о / -е</h3>
         <div class="subcard" style="margin-bottom: 14px;">
-          <p style="margin: 0; color: var(--color-ink-2);">Пишется <strong>столько же Н</strong>, сколько в исходном прилагательном:<br>
+          <p style="margin: 0; color: var(--text-body);">Пишется <strong>столько же Н</strong>, сколько в исходном прилагательном:<br>
             <em>торжестве<strong>нн</strong>ый → торжестве<span class="hl recall">нн</span>о</em>,
             <em>искусстве<strong>нн</strong>ый → искусстве<span class="hl recall">нн</span>о</em>,
             <em>пута<strong>н</strong>ый → пута<span class="hl recall">н</span>о</em>.
@@ -248,7 +248,7 @@ window.registerTopic({
             <tbody>
               <tr>
                 <td style="width: 44%;"><strong>по-</strong> + суффиксы <strong>-ому, -ему, -и</strong></td>
-                <td><span class="recall">по-моему, по-братски</span> <span style="font-size:13px; color:var(--color-muted);">(но: <em>по двое, по трое</em> — раздельно!)</span></td>
+                <td><span class="recall">по-моему, по-братски</span> <span style="font-size:13px; color:var(--text-muted);">(но: <em>по двое, по трое</em> — раздельно!)</span></td>
               </tr>
               <tr>
                 <td><strong>в- / во-</strong> + суффиксы <strong>-ых, -их</strong></td>

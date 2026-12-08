@@ -33,7 +33,7 @@ window.registerTopic({
           </div>
           <div class="subcard">
             <div class="subcard-title">Признаки наречия</div>
-            <p style="margin: 0; color: var(--color-ink-2); font-size: 14px;">
+            <p style="margin: 0; color: var(--text-body); font-size: 14px;">
               <strong class="recall">Неизменяемость</strong> — не изменяется ни по родам, ни по числам, ни по падежам, ни по лицам.
             </p>
           </div>
@@ -59,14 +59,14 @@ window.registerTopic({
               <span class="chip recall">принес<strong>ши</strong></span>
               <span class="chip recall">войд<strong>я</strong></span>
             </div>
-            <p style="margin: 0; font-size: 13.5px; color: var(--color-muted);">Обозначают добавочное действие, <strong>предшествующее</strong> основному или <strong>последующее</strong> за ним.</p>
+            <p style="margin: 0; font-size: 13.5px; color: var(--text-muted);">Обозначают добавочное действие, <strong>предшествующее</strong> основному или <strong>последующее</strong> за ним.</p>
           </div>
 
           <div class="box-blue">
             <div class="box-title">Несовершенный вид (что делая?)</div>
             <p style="margin: 0 0 8px; font-size: 14px;">От глаголов несов. вида с помощью суффиксов <strong class="recall">-а-, -я-</strong> (также <strong class="recall">-учи / -ючи</strong>: <em>играючи</em>):</p>
             <p style="margin: 0 0 8px; font-size: 14px;">От глагола <em>быть</em> → <strong class="recall">будучи</strong>.</p>
-            <p style="margin: 0; font-size: 13.5px; color: var(--color-muted);">Обозначают незаконченное (<strong>одновременное</strong> с основным) действие: <em>Проходя мимо магазинов, она осматривала витрины.</em></p>
+            <p style="margin: 0; font-size: 13.5px; color: var(--text-muted);">Обозначают незаконченное (<strong>одновременное</strong> с основным) действие: <em>Проходя мимо магазинов, она осматривала витрины.</em></p>
           </div>
         </div>
 
@@ -106,13 +106,13 @@ window.registerTopic({
             <li><em>Мы устроили привал<strong>,</strong> дойдя до реки.</em></li>
             <li><em>Мы<strong>,</strong> дойдя до реки<strong>,</strong> устроили привал.</em></li>
           </ul>
-          <p style="margin: 0; font-size: 13.5px; color: var(--color-muted);"><strong>Однородные обороты с одиночным союзом «и»</strong> между собой запятой не разделяются: <em>Он шёл, оглядываясь по сторонам <strong>и</strong> напевая песню.</em></p>
+          <p style="margin: 0; font-size: 13.5px; color: var(--text-muted);"><strong>Однородные обороты с одиночным союзом «и»</strong> между собой запятой не разделяются: <em>Он шёл, оглядываясь по сторонам <strong>и</strong> напевая песню.</em></p>
         </div>
 
         <div class="box-rose">
           <div class="box-title">Когда запятые НЕ ставятся (уметь отличать!)</div>
           <div class="grid-2">
-            <div class="subcard" style="background: var(--color-sheet);">
+            <div class="subcard">
               <div class="subcard-title">1. Наречия от деепричастий</div>
               <p>Отвечают на вопрос <em>как?</em> и обозначают образ действия, а не добавочное действие.</p>
               <div class="chips" style="margin-bottom: 8px;">
@@ -127,7 +127,7 @@ window.registerTopic({
               </div>
               <p style="margin: 0; font-size: 13.5px;"><em>Он читал лёжа. Они шли молча.</em></p>
             </div>
-            <div class="subcard" style="background: var(--color-sheet);">
+            <div class="subcard">
               <div class="subcard-title">2. Фразеологические обороты</div>
               <p>Устойчивые выражения — запятыми не выделяются.</p>
               <ul style="margin: 0; padding-left: 18px; font-size: 14px;">

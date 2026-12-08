@@ -242,7 +242,7 @@ window.registerTopic({
               <span class="chip recall">из-за</span>
               <span class="chip recall">из-под</span>
             </div>
-            <p style="margin: 0; font-size: 13.5px; color: var(--color-muted);">
+            <p style="margin: 0; font-size: 13.5px; color: var(--text-muted);">
               Это <strong>сложные</strong> непроизводные предлоги — всегда пишутся через дефис.
             </p>
           </div>

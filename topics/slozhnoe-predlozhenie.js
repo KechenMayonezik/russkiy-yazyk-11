@@ -70,17 +70,17 @@ window.registerTopic({
           <div class="subcard">
             <div class="subcard-title">1. Однородное</div>
             <p>Относятся к <strong>одному слову</strong> и отвечают на <strong>один вопрос</strong>. При одиночном союзе <strong>и</strong> между ними запятая <strong>НЕ ставится</strong>!</p>
-            <p style="margin: 0; font-size: 13px; color: var(--color-ink-2);"><em>Я знаю, <strong>что</strong> он придёт <strong>и что</strong> он поможет.</em></p>
+            <p style="margin: 0; font-size: 13px; color: var(--text-body);"><em>Я знаю, <strong>что</strong> он придёт <strong>и что</strong> он поможет.</em></p>
           </div>
           <div class="subcard">
             <div class="subcard-title">2. Параллельное (неоднородное)</div>
             <p>Относятся к разным словам или отвечают на <strong>разные вопросы</strong>.</p>
-            <p style="margin: 0; font-size: 13px; color: var(--color-ink-2);"><em><strong>Когда</strong> я вошёл, друг сказал, <strong>что</strong> всё готово.</em></p>
+            <p style="margin: 0; font-size: 13px; color: var(--text-body);"><em><strong>Когда</strong> я вошёл, друг сказал, <strong>что</strong> всё готово.</em></p>
           </div>
           <div class="subcard">
             <div class="subcard-title">3. Последовательное</div>
             <p>Цепочка: 1-е зависит от главного, 2-е — от 1-го и т. д.</p>
-            <p style="margin: 0; font-size: 13px; color: var(--color-ink-2);"><em>Он сказал, <strong>что</strong> приедет, <strong>если</strong> успеет.</em></p>
+            <p style="margin: 0; font-size: 13px; color: var(--text-body);"><em>Он сказал, <strong>что</strong> приедет, <strong>если</strong> успеет.</em></p>
           </div>
         </div>
 
@@ -100,11 +100,11 @@ window.registerTopic({
         <div class="grid-2" style="margin-bottom: 14px;">
           <div class="subcard">
             <div class="subcard-title">Запятая (,)</div>
-            <p style="margin: 0; color: var(--color-ink-2); font-size: 14px;">Одновременность или последовательность коротких частей: <em>Шумел ветер, падали листья.</em></p>
+            <p style="margin: 0; color: var(--text-body); font-size: 14px;">Одновременность или последовательность коротких частей: <em>Шумел ветер, падали листья.</em></p>
           </div>
           <div class="subcard">
             <div class="subcard-title">Точка с запятой (;)</div>
-            <p style="margin: 0; color: var(--color-ink-2); font-size: 14px;">Части сильно распространены и <strong>уже содержат запятые</strong> внутри.</p>
+            <p style="margin: 0; color: var(--text-body); font-size: 14px;">Части сильно распространены и <strong>уже содержат запятые</strong> внутри.</p>
           </div>
         </div>
 
@@ -137,10 +137,10 @@ window.registerTopic({
       title: 'Сложные предложения с разными видами связи',
       html: `
         <div class="subcard">
-          <p style="margin: 0; color: var(--color-ink-2); font-size: 14.5px;">
+          <p style="margin: 0; color: var(--text-body); font-size: 14.5px;">
             В одном сложном предложении могут сочетаться <strong>сочинительная, подчинительная и бессоюзная</strong> связь:<br>
             <em>[Солнце уже село], <strong>и</strong> [над рекой поднялся туман], (<strong>который</strong> быстро окутал луг): [наступала прохладная ночь].</em><br>
-            <span style="font-size: 13.5px; color: var(--color-muted);">При анализе сначала выдели все грамматические основы, затем определи вид связи на каждой границе (сочинение / подчинение / бессоюзная) и проверь правило стыка союзов!</span>
+            <span style="font-size: 13.5px; color: var(--text-muted);">При анализе сначала выдели все грамматические основы, затем определи вид связи на каждой границе (сочинение / подчинение / бессоюзная) и проверь правило стыка союзов!</span>
           </p>
         </div>
       `

@@ -24,7 +24,7 @@ window.registerTopic({
             <tr>
               <td><strong>Корень (∩)</strong></td>
               <td>Главная значимая часть слова, в которой заключено общее лексическое значение всех однокоренных слов: <em>мо́р-е — мор-ск-о́й — мор-я́к — при-мо́р-ск-ий</em>.<br>
-                <span style="font-size: 13.5px; color: var(--color-neg);"><strong>Важно:</strong> не путать однокоренные слова с омонимичными корнями (<em>море — уморить; вода — водитель</em>).</span>
+                <span style="font-size: 13.5px; color: var(--semantic-danger);"><strong>Важно:</strong> не путать однокоренные слова с омонимичными корнями (<em>море — уморить; вода — водитель</em>).</span>
               </td>
             </tr>
             <tr>
@@ -95,11 +95,11 @@ window.registerTopic({
         <div class="grid-2" style="margin-bottom: 14px;">
           <div class="subcard">
             <div class="subcard-title">Непроизводная (первообразная) основа</div>
-            <p style="margin: 0; color: var(--color-ink-2);">Состоит <strong>только из корня</strong>: <em class="recall">солнц-е, лес□</em>.</p>
+            <p style="margin: 0; color: var(--text-body);">Состоит <strong>только из корня</strong>: <em class="recall">солнц-е, лес□</em>.</p>
           </div>
           <div class="subcard">
             <div class="subcard-title">Производная основа</div>
-            <p style="margin: 0; color: var(--color-ink-2);">Кроме корня, содержит словообразующие морфемы: <em class="recall">лес-н-ой, лес-ник□, солнеч-н-ый</em>.</p>
+            <p style="margin: 0; color: var(--text-body);">Кроме корня, содержит словообразующие морфемы: <em class="recall">лес-н-ой, лес-ник□, солнеч-н-ый</em>.</p>
           </div>
         </div>
 

@@ -16,11 +16,11 @@ window.registerTopic({
         <div class="grid-2" style="margin-bottom: 14px;">
           <div class="subcard">
             <div class="subcard-title">Лексическое значение</div>
-            <p style="margin: 0; color: var(--color-ink-2);">Толкование смысла слова (то, <strong>что слово обозначает</strong>).</p>
+            <p style="margin: 0; color: var(--text-body);">Толкование смысла слова (то, <strong>что слово обозначает</strong>).</p>
           </div>
           <div class="subcard">
             <div class="subcard-title">Грамматическое значение</div>
-            <p style="margin: 0; color: var(--color-ink-2);">Общее значение слова как части речи (<strong>род, число, падеж, время</strong> и т. д.).</p>
+            <p style="margin: 0; color: var(--text-body);">Общее значение слова как части речи (<strong>род, число, падеж, время</strong> и т. д.).</p>
           </div>
         </div>
 
@@ -76,13 +76,13 @@ window.registerTopic({
         <div class="grid-2" style="margin-bottom: 14px;">
           <div class="subcard">
             <div class="subcard-title">Синонимы</div>
-            <p style="margin: 0; color: var(--color-ink-2); font-size: 14px;">Одной части речи, разные по написанию и звучанию, <strong>близкие по смыслу</strong>: <em class="recall">грустный — печальный</em>.<br>
-            <span style="font-size: 13px; color: var(--color-muted);"><em>Контекстные синонимы</em> сближаются по смыслу только в конкретном тексте.</span></p>
+            <p style="margin: 0; color: var(--text-body); font-size: 14px;">Одной части речи, разные по написанию и звучанию, <strong>близкие по смыслу</strong>: <em class="recall">грустный — печальный</em>.<br>
+            <span style="font-size: 13px; color: var(--text-muted);"><em>Контекстные синонимы</em> сближаются по смыслу только в конкретном тексте.</span></p>
           </div>
           <div class="subcard">
             <div class="subcard-title">Антонимы</div>
-            <p style="margin: 0; color: var(--color-ink-2); font-size: 14px;">Одной части речи, <strong>противоположные по смыслу</strong>: <em class="recall">грустный — весёлый</em>.<br>
-            <span style="font-size: 13px; color: var(--color-muted);"><em>Контекстные антонимы</em> — только в данном тексте (<em>Вода и камень, стихи и проза</em>).</span></p>
+            <p style="margin: 0; color: var(--text-body); font-size: 14px;">Одной части речи, <strong>противоположные по смыслу</strong>: <em class="recall">грустный — весёлый</em>.<br>
+            <span style="font-size: 13px; color: var(--text-muted);"><em>Контекстные антонимы</em> — только в данном тексте (<em>Вода и камень, стихи и проза</em>).</span></p>
           </div>
         </div>
 
@@ -171,7 +171,7 @@ window.registerTopic({
       html: `
         <div class="subcard" style="margin-bottom: 14px;">
           <div class="subcard-title">Неологизмы</div>
-          <p style="margin: 0; color: var(--color-ink-2); font-size: 14px;">Новые слова, недавно появившиеся в языке: <em class="recall">нейросеть, маркетплейс, блогер</em>.</p>
+          <p style="margin: 0; color: var(--text-body); font-size: 14px;">Новые слова, недавно появившиеся в языке: <em class="recall">нейросеть, маркетплейс, блогер</em>.</p>
         </div>
 
         <h3>Устаревшие слова (две группы — уметь различать!)</h3>
@@ -197,19 +197,19 @@ window.registerTopic({
         <div class="grid-2">
           <div class="subcard">
             <div class="subcard-title">Нейтральные</div>
-            <p style="margin: 0; color: var(--color-ink-2);"><em>идти, дом, хороший</em></p>
+            <p style="margin: 0; color: var(--text-body);"><em>идти, дом, хороший</em></p>
           </div>
           <div class="subcard">
             <div class="subcard-title">Книжные / высокие</div>
-            <p style="margin: 0; color: var(--color-ink-2);"><em>шествовать, обитель, воздвигнуть</em></p>
+            <p style="margin: 0; color: var(--text-body);"><em>шествовать, обитель, воздвигнуть</em></p>
           </div>
           <div class="subcard">
             <div class="subcard-title">Разговорные</div>
-            <p style="margin: 0; color: var(--color-ink-2);"><em>топать, картошка, работяга</em></p>
+            <p style="margin: 0; color: var(--text-body);"><em>топать, картошка, работяга</em></p>
           </div>
           <div class="subcard">
             <div class="subcard-title">Просторечные (вне нормы!)</div>
-            <p style="margin: 0; color: var(--color-ink-2);"><em>башка, дрыхнуть, ихний</em></p>
+            <p style="margin: 0; color: var(--text-body);"><em>башка, дрыхнуть, ихний</em></p>
           </div>
         </div>
       `

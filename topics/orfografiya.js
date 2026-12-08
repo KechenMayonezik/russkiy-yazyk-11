@@ -92,7 +92,7 @@ window.registerTopic({
 
         <div class="subcard">
           <div class="subcard-title">Непроизносимые согласные в корне (СТН, ЗДН, ЛНЦ, РДЦ)</div>
-          <p style="margin: 0; color: var(--color-ink-2); font-size: 14px;">
+          <p style="margin: 0; color: var(--text-body); font-size: 14px;">
             Проверяем однокоренным словом, где согласный слышится отчётливо: <em>чес<strong>т</strong>ный (честь), поз<strong>д</strong>ний (опоздать), со<strong>л</strong>нце (солнечный)</em>.<br>
             <strong>Ловушки (НЕТ буквы Т!):</strong> <em class="recall">опасный (опасен), ужасный, прекрасный, чудесный, искусный (искусство), вкусный, ровесник, участвовать, яства, шествовать</em>.<br>
             <strong>Словарные (запомнить!):</strong> <em class="recall">лес<strong>т</strong>ница, чувс<strong>т</strong>во, праз<strong>д</strong>ник, сверс<strong>т</strong>ник</em>.
@@ -108,7 +108,7 @@ window.registerTopic({
         <div class="grid-2" style="margin-bottom: 14px;">
           <div class="subcard">
             <div class="subcard-title">1. Неизменяемые приставки</div>
-            <p style="margin: 0; color: var(--color-ink-2); font-size: 14px;">
+            <p style="margin: 0; color: var(--text-body); font-size: 14px;">
               <em>в-, во-, до-, за-, на-, над-, о-, об-, от-, пере-, по-, под-, пред-, про-, с-</em> пишутся всегда одинаково.<br>
               <strong>Приставки З- не бывает!</strong> Пишем <strong class="hl recall">с</strong><em>делать, сдать, сжать</em>.<br>
               <em>Но в корне:</em> <em class="recall">здесь, здание, здоровье, ни зги</em>.
@@ -116,7 +116,7 @@ window.registerTopic({
           </div>
           <div class="subcard">
             <div class="subcard-title">2. Приставки на -З / -С</div>
-            <p style="margin: 0; color: var(--color-ink-2); font-size: 14px;">
+            <p style="margin: 0; color: var(--text-body); font-size: 14px;">
               <em>без-/бес-, воз-/вос-, из-/ис-, низ-/нис-, раз-/рас-, чрез-/черес-</em>:<br>
               • перед звонким согласным и гласным → <strong class="hl recall">З</strong> (<em>ра<strong>з</strong>бить</em>);<br>
               • перед глухим согласным → <strong class="hl recall">С</strong> (<em>ра<strong>с</strong>писать</em>).
@@ -141,7 +141,7 @@ window.registerTopic({
               <li><strong>= «очень»:</strong> <em class="recall">предобрый, премудрый</em>.</li>
               <li><strong>= приставке «пере-»:</strong> <em class="recall">преградить, прервать, преступник</em>.</li>
             </ol>
-            <p style="margin: 8px 0 0; font-size: 13px; color: var(--color-muted);"><strong>Различай по смыслу:</strong> <em>пр<strong>е</strong>бывать</em> (находиться) — <em>пр<strong>и</strong>бывать</em> (приезжать); <em>пр<strong>е</strong>зирать</em> (не уважать) — <em>пр<strong>и</strong>зирать</em> (приютить); <em>пр<strong>е</strong>дать</em> (изменить) — <em>пр<strong>и</strong>дать</em> (добавить); <em>пр<strong>е</strong>клоняться</em> (уважать) — <em>пр<strong>и</strong>клонить</em> (наклонить).</p>
+            <p style="margin: 8px 0 0; font-size: 13px; color: var(--text-muted);"><strong>Различай по смыслу:</strong> <em>пр<strong>е</strong>бывать</em> (находиться) — <em>пр<strong>и</strong>бывать</em> (приезжать); <em>пр<strong>е</strong>зирать</em> (не уважать) — <em>пр<strong>и</strong>зирать</em> (приютить); <em>пр<strong>е</strong>дать</em> (изменить) — <em>пр<strong>и</strong>дать</em> (добавить); <em>пр<strong>е</strong>клоняться</em> (уважать) — <em>пр<strong>и</strong>клонить</em> (наклонить).</p>
           </div>
         </div>
 

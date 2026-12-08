@@ -144,7 +144,7 @@ window.registerTopic({
             <li style="margin-bottom: 8px;">
               Стоит <strong class="recall">ПОСЛЕ</strong> определяемого существительного:<br>
               <em>Дождь<strong>, ливший с утра,</strong> к вечеру перестал.</em><br>
-              <span style="font-size: 13.5px; color: var(--color-muted);">(Если стоит <strong>ДО</strong> сущ. — запятая НЕ ставится: <em><strong>Ливший с утра</strong> дождь к вечеру перестал.</em>)</span>
+              <span style="font-size: 13.5px; color: var(--text-muted);">(Если стоит <strong>ДО</strong> сущ. — запятая НЕ ставится: <em><strong>Ливший с утра</strong> дождь к вечеру перестал.</em>)</span>
             </li>
             <li>
               Относится к <strong class="recall">личному местоимению</strong> (в любой позиции — и до, и после):<br>
@@ -207,14 +207,14 @@ window.registerTopic({
         <div class="grid-2" style="margin-bottom: 16px;">
           <div class="subcard">
             <div class="subcard-title">Инфинитив на -ать / -ять</div>
-            <p style="margin: 0; color: var(--color-ink-2);">Гласные <strong>а / я сохраняются</strong> перед <strong>-нн-</strong>:<br>
+            <p style="margin: 0; color: var(--text-body);">Гласные <strong>а / я сохраняются</strong> перед <strong>-нн-</strong>:<br>
               <em>показ<strong>а</strong>ть → показа<span class="hl recall">нн</span>ый</em>,<br>
               <em>засе<strong>я</strong>ть → засея<span class="hl recall">нн</span>ый</em>.
             </p>
           </div>
           <div class="subcard">
             <div class="subcard-title">Инфинитив на -ить / -еть (или согл.)</div>
-            <p style="margin: 0; color: var(--color-ink-2);">Пишутся суффиксы <strong class="hl recall">-енн- / -ённ-</strong>:<br>
+            <p style="margin: 0; color: var(--text-body);">Пишутся суффиксы <strong class="hl recall">-енн- / -ённ-</strong>:<br>
               <em>реш<strong>и</strong>ть → реш<span class="hl recall">ённ</span>ый</em>,<br>
               <em>увид<strong>е</strong>ть → увид<span class="hl recall">енн</span>ый</em>.
             </p>

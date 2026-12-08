@@ -25,7 +25,7 @@ window.registerTopic({
               <li>Глагол <em>(особые формы: причастие, деепричастие)</em></li>
               <li>Наречие <em>(не изменяется)</em></li>
             </ol>
-            <p style="margin: 6px 0 0; font-size: 12.5px; color: var(--color-muted);">Отдельно иногда выделяют <em>слова категории состояния</em>.</p>
+            <p style="margin: 6px 0 0; font-size: 12.5px; color: var(--text-muted);">Отдельно иногда выделяют <em>слова категории состояния</em>.</p>
           </div>
           <div class="box-green">
             <div class="box-title">Служебные (7–9)</div>
@@ -59,11 +59,11 @@ window.registerTopic({
         <div class="grid-2" style="margin-bottom: 14px;">
           <div class="subcard">
             <div class="subcard-title">Постоянные признаки</div>
-            <p style="margin: 0; color: var(--color-ink-2); font-size: 14px;"><span class="recall">Род, склонение, одушевлённость/неодушевлённость, собственное/нарицательное</span>.</p>
+            <p style="margin: 0; color: var(--text-body); font-size: 14px;"><span class="recall">Род, склонение, одушевлённость/неодушевлённость, собственное/нарицательное</span>.</p>
           </div>
           <div class="subcard">
             <div class="subcard-title">Непостоянные признаки</div>
-            <p style="margin: 0; color: var(--color-ink-2); font-size: 14px;"><span class="recall">Число, падеж</span>. (Склонение — это изменение по падежам.)</p>
+            <p style="margin: 0; color: var(--text-body); font-size: 14px;"><span class="recall">Число, падеж</span>. (Склонение — это изменение по падежам.)</p>
           </div>
         </div>
 
@@ -125,7 +125,7 @@ window.registerTopic({
         <div class="box-purple" style="margin-bottom: 14px;">
           <div class="box-title">Разносклоняемые существительные (12 слов)</div>
           <p style="margin: 0 0 6px; font-size: 14px;"><strong>10 на -мя (ср. р.):</strong> <em class="recall">бремя, время, вымя, знамя, имя, семя, пламя, племя, стремя, темя</em> + <strong class="recall">путь</strong> (м. р.) и <strong class="recall">дитя</strong> (ср. р.).</p>
-          <p style="margin: 0; font-size: 13.5px; color: var(--color-muted);">В Р., Д., П. п. — окончание <strong>-и</strong> (как 3 скл.), а в Т. п. — <strong>-ем / -ём</strong> (как 2 скл.): <em>пламени — пламенем; пути — путём; дитяти — дитём / дитятей</em>.</p>
+          <p style="margin: 0; font-size: 13.5px; color: var(--text-muted);">В Р., Д., П. п. — окончание <strong>-и</strong> (как 3 скл.), а в Т. п. — <strong>-ем / -ём</strong> (как 2 скл.): <em>пламени — пламенем; пути — путём; дитяти — дитём / дитятей</em>.</p>
         </div>
 
         <h3>Несклоняемые (иноязычные) существительные</h3>
@@ -146,14 +146,14 @@ window.registerTopic({
         <div class="grid-2">
           <div class="subcard">
             <div class="subcard-title">Аббревиатуры (сложносокращённые)</div>
-            <p style="margin: 0; color: var(--color-ink-2); font-size: 14px;">
+            <p style="margin: 0; color: var(--text-body); font-size: 14px;">
               Род определяется <strong>по главному слову расшифровки</strong>: <em>БГУ (университет — м. р.), АТС (станция — ж. р.)</em>.<br>
               <strong>Исключения:</strong> <em class="recall">МИД, ВУЗ</em> — м. р. (склоняются как сущ. 2 скл.).
             </p>
           </div>
           <div class="subcard">
             <div class="subcard-title">Общий род и профессии</div>
-            <p style="margin: 0; color: var(--color-ink-2); font-size: 14px;">
+            <p style="margin: 0; color: var(--text-body); font-size: 14px;">
               • <strong>Общий род</strong> (1 скл., на <em>-а/-я</em>): <em>задира, забияка, непоседа, неряха</em> — род по контексту (<em>Ваш сын такой неряха / Ваша дочь такая неряха</em>).<br>
               • <strong>Профессии</strong> (<em>доктор, врач, юрист, судья, экономист</em>) — <strong>м. р.</strong>; у многих есть пары (<em>спортсмен — спортсменка, певец — певица, пловец — пловчиха</em>).
             </p>
@@ -242,8 +242,8 @@ window.registerTopic({
 
         <h3>I. Суффиксы лиц и рода занятий</h3>
         <div class="subcard" style="margin-bottom: 12px;">
-          <p style="margin: 0 0 8px; font-size: 14px; color: var(--color-ink-2);"><strong>-тель</strong> (<em>учитель</em>), <strong>-ист</strong> (<em>экономист</em>), <strong>-арь</strong> (<em>пахарь</em>), <strong>-ор</strong> (<em>оратор</em>), <strong>-ец</strong> (<em>купец</em>), <strong>-ач</strong> (<em>скрипач</em>), <strong>-ник</strong> (<em>озорник</em>), <strong>-ун</strong> (<em>крикун</em>), <strong>-ал</strong> (<em>театрал</em>), <strong>-ант</strong> (<em>комендант</em>).</p>
-          <p style="margin: 0; font-size: 14px; color: var(--color-ink-2);">
+          <p style="margin: 0 0 8px; font-size: 14px; color: var(--text-body);"><strong>-тель</strong> (<em>учитель</em>), <strong>-ист</strong> (<em>экономист</em>), <strong>-арь</strong> (<em>пахарь</em>), <strong>-ор</strong> (<em>оратор</em>), <strong>-ец</strong> (<em>купец</em>), <strong>-ач</strong> (<em>скрипач</em>), <strong>-ник</strong> (<em>озорник</em>), <strong>-ун</strong> (<em>крикун</em>), <strong>-ал</strong> (<em>театрал</em>), <strong>-ант</strong> (<em>комендант</em>).</p>
+          <p style="margin: 0; font-size: 14px; color: var(--text-body);">
             <strong>-ЧИК / -ЩИК:</strong> после <strong class="hl recall">д, т, з, с, ж</strong> → <strong>-чик</strong>, в остальных случаях → <strong>-щик</strong>.
             <strong>Искл.:</strong> <em class="recall">бриллиантщик</em>. Перед <em>-щик</em> <strong>ь</strong> пишется только после <strong>л</strong> (<em>кровельщик</em>, но <em>каменщик</em>).
           </p>
@@ -251,7 +251,7 @@ window.registerTopic({
 
         <h3>II. Отвлечённые суффиксы</h3>
         <div class="subcard" style="margin-bottom: 12px;">
-          <p style="margin: 0; font-size: 14px; color: var(--color-ink-2);"><strong>-изм</strong> (<em>романтизм</em>), <strong>-изн</strong> (<em>белизна</em>), <strong>-ств</strong> (<em>творчество</em>), <strong>-ость</strong> (<em>храбрость</em>), <strong>-от</strong> (<em>чернота</em>), <strong>-ин</strong> (<em>глубина</em>), <strong>-овн</strong> (<em>болтовня</em>), <strong>-отн</strong> (<em>беготня</em>).</p>
+          <p style="margin: 0; font-size: 14px; color: var(--text-body);"><strong>-изм</strong> (<em>романтизм</em>), <strong>-изн</strong> (<em>белизна</em>), <strong>-ств</strong> (<em>творчество</em>), <strong>-ость</strong> (<em>храбрость</em>), <strong>-от</strong> (<em>чернота</em>), <strong>-ин</strong> (<em>глубина</em>), <strong>-овн</strong> (<em>болтовня</em>), <strong>-отн</strong> (<em>беготня</em>).</p>
         </div>
 
         <h3>III. Уменьшительно-ласкательные и увеличительные суффиксы</h3>

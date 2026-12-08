@@ -29,11 +29,11 @@ window.registerTopic({
         <div class="grid-2">
           <div class="subcard">
             <div class="subcard-title">Непроизводные (первообразные)</div>
-            <p style="margin: 0; color: var(--color-ink-2);"><em class="recall">а, о, ух, ах, эй, ой, ну, тс</em></p>
+            <p style="margin: 0; color: var(--text-body);"><em class="recall">а, о, ух, ах, эй, ой, ну, тс</em></p>
           </div>
           <div class="subcard">
             <div class="subcard-title">Производные</div>
-            <p style="margin: 0; color: var(--color-ink-2);">Образованы от самостоятельных частей речи: <em class="recall">караул, батюшки, ужас, спасибо, брось, до свидания</em>.</p>
+            <p style="margin: 0; color: var(--text-body);">Образованы от самостоятельных частей речи: <em class="recall">караул, батюшки, ужас, спасибо, брось, до свидания</em>.</p>
           </div>
         </div>
       `

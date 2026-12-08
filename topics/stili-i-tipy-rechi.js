@@ -104,21 +104,21 @@ window.registerTopic({
             <div class="box-title">1. Повествование</div>
             <p style="margin: 0 0 8px; font-size: 14px;"><strong>Вопрос:</strong> <em class="recall">что произошло?</em></p>
             <p style="margin: 0 0 8px; font-size: 13.5px;">Последовательность событий во времени (много <strong>глаголов</strong>). Композиция: завязка → развитие → кульминация → развязка.</p>
-            <p style="margin: 0; font-size: 13px; color: var(--color-muted);"><strong>Приём:</strong> нужно <em>несколько кадров (видео)</em>.</p>
+            <p style="margin: 0; font-size: 13px; color: var(--text-muted);"><strong>Приём:</strong> нужно <em>несколько кадров (видео)</em>.</p>
           </div>
 
           <div class="box-green">
             <div class="box-title">2. Описание</div>
             <p style="margin: 0 0 8px; font-size: 14px;"><strong>Вопрос:</strong> <em class="recall">какой предмет / место / человек?</em></p>
             <p style="margin: 0 0 8px; font-size: 13.5px;">Одновременные признаки предмета, пейзажа, портрета, интерьера (много <strong>прилагательных и существительных</strong>).</p>
-            <p style="margin: 0; font-size: 13px; color: var(--color-muted);"><strong>Приём:</strong> хватит <em>одной фотографии</em>.</p>
+            <p style="margin: 0; font-size: 13px; color: var(--text-muted);"><strong>Приём:</strong> хватит <em>одной фотографии</em>.</p>
           </div>
 
           <div class="box-purple">
             <div class="box-title">3. Рассуждение</div>
             <p style="margin: 0 0 8px; font-size: 14px;"><strong>Вопрос:</strong> <em class="recall">почему? зачем?</em></p>
             <p style="margin: 0 0 8px; font-size: 13.5px;">Строится по схеме: <strong class="recall">Тезис → Аргументы (доказательства) → Вывод</strong> (часто вводные слова <em>во-первых, следовательно, итак</em>).</p>
-            <p style="margin: 0; font-size: 13px; color: var(--color-muted);"><strong>Приём:</strong> сфотографировать <em>невозможно</em>.</p>
+            <p style="margin: 0; font-size: 13px; color: var(--text-muted);"><strong>Приём:</strong> сфотографировать <em>невозможно</em>.</p>
           </div>
         </div>
       `

@@ -73,7 +73,7 @@ window.registerTopic({
         <div class="grid-2">
           <div class="subcard">
             <div class="subcard-title">Диалог</div>
-            <p style="margin: 0; color: var(--color-ink-2); font-size: 14px;">
+            <p style="margin: 0; color: var(--text-body); font-size: 14px;">
               Разговор двух или более лиц. Каждая реплика пишется с <strong>новой строки</strong>, перед ней ставится <strong class="recall">тире</strong>, а <strong>кавычки НЕ ставятся</strong>:<br>
               <em>— Ты читал эту книгу?<br>— Да, очень понравилась, — ответил друг.</em>
             </p>

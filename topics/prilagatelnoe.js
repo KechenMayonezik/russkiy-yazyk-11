@@ -114,15 +114,15 @@ window.registerTopic({
         <div class="grid-3" style="margin-bottom: 10px;">
           <div class="subcard">
             <div class="subcard-title">Притяжательное</div>
-            <p style="margin: 0; color: var(--color-ink-2);"><em><span class="recall">лисья нора</span></em> (чья?)</p>
+            <p style="margin: 0; color: var(--text-body);"><em><span class="recall">лисья нора</span></em> (чья?)</p>
           </div>
           <div class="subcard">
             <div class="subcard-title">Относительное</div>
-            <p style="margin: 0; color: var(--color-ink-2);"><em><span class="recall">лисий воротник</span></em> (из лисы)<br><em>бархатный материал</em></p>
+            <p style="margin: 0; color: var(--text-body);"><em><span class="recall">лисий воротник</span></em> (из лисы)<br><em>бархатный материал</em></p>
           </div>
           <div class="subcard">
             <div class="subcard-title">Качественное</div>
-            <p style="margin: 0; color: var(--color-ink-2);"><em><span class="recall">лисьи глазки</span></em> (хитрые)<br><em>бархатные ручки</em></p>
+            <p style="margin: 0; color: var(--text-body);"><em><span class="recall">лисьи глазки</span></em> (хитрые)<br><em>бархатные ручки</em></p>
           </div>
         </div>
       `
@@ -231,7 +231,7 @@ window.registerTopic({
       html: `
         <div class="subcard" style="margin-bottom: 14px;">
           <div class="subcard-title">1. В непроизводных прилагательных — всегда ОДНА Н</div>
-          <p style="margin: 0; color: var(--color-ink-2); font-size: 14px;"><em class="recall">синий, красный, зелёный, юный, румяный, пряный, багряный, свиной</em></p>
+          <p style="margin: 0; color: var(--text-body); font-size: 14px;"><em class="recall">синий, красный, зелёный, юный, румяный, пряный, багряный, свиной</em></p>
         </div>
 
         <h3>2. В отыменных прилагательных (образованных от существительных)</h3>

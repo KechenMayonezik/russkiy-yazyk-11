@@ -41,11 +41,11 @@ window.registerTopic({
         <div class="grid-2">
           <div class="subcard">
             <div class="subcard-title">Прошедшее время</div>
-            <p style="margin: 0; color: var(--color-ink-2);">Изменяется по <strong class="recall">родам и числам</strong>.</p>
+            <p style="margin: 0; color: var(--text-body);">Изменяется по <strong class="recall">родам и числам</strong>.</p>
           </div>
           <div class="subcard">
             <div class="subcard-title">Настоящее и будущее время</div>
-            <p style="margin: 0; color: var(--color-ink-2);">Изменяются по <strong class="recall">числам и лицам</strong>.</p>
+            <p style="margin: 0; color: var(--text-body);">Изменяются по <strong class="recall">числам и лицам</strong>.</p>
           </div>
         </div>
       `
@@ -99,11 +99,11 @@ window.registerTopic({
         <div class="grid-2" style="margin-bottom: 14px;">
           <div class="subcard">
             <div class="subcard-title">Совершенный вид (что сделать?)</div>
-            <p style="margin: 0; color: var(--color-ink-2);">Имеет <strong class="recall">2 времени</strong> — прошедшее и будущее простое:<br><em>сыграть → сыграл → сыграет</em>.</p>
+            <p style="margin: 0; color: var(--text-body);">Имеет <strong class="recall">2 времени</strong> — прошедшее и будущее простое:<br><em>сыграть → сыграл → сыграет</em>.</p>
           </div>
           <div class="subcard">
             <div class="subcard-title">Несовершенный вид (что делать?)</div>
-            <p style="margin: 0; color: var(--color-ink-2);">Имеет <strong class="recall">3 времени</strong> — прошедшее, настоящее и будущее сложное:<br><em>играть → играл → играет → будет играть</em>.</p>
+            <p style="margin: 0; color: var(--text-body);">Имеет <strong class="recall">3 времени</strong> — прошедшее, настоящее и будущее сложное:<br><em>играть → играл → играет → будет играть</em>.</p>
           </div>
         </div>
 
@@ -122,11 +122,11 @@ window.registerTopic({
         <div class="grid-2" style="margin-bottom: 12px;">
           <div class="subcard">
             <div class="subcard-title">Только несовершенного вида</div>
-            <p style="margin: 0; color: var(--color-ink-2); font-size: 14px;"><em class="recall">бездействовать, преследовать, прихрамывать, захаживать, ухаживать, расхаживать</em></p>
+            <p style="margin: 0; color: var(--text-body); font-size: 14px;"><em class="recall">бездействовать, преследовать, прихрамывать, захаживать, ухаживать, расхаживать</em></p>
           </div>
           <div class="subcard">
             <div class="subcard-title">Только совершенного вида</div>
-            <p style="margin: 0; color: var(--color-ink-2); font-size: 14px;"><em class="recall">встрепенуться, очнуться, очутиться, доиграться, грянуть, рухнуть, прозевать, хлынуть</em></p>
+            <p style="margin: 0; color: var(--text-body); font-size: 14px;"><em class="recall">встрепенуться, очнуться, очутиться, доиграться, грянуть, рухнуть, прозевать, хлынуть</em></p>
           </div>
         </div>
         <div class="callout callout-blue" style="margin-top: 0;">
@@ -194,7 +194,7 @@ window.registerTopic({
         <div class="grid-2" style="margin-bottom: 14px;">
           <div class="subcard">
             <div class="subcard-title">Переходность</div>
-            <p style="color: var(--color-ink-2);"><strong>Переходные</strong> — требуют <strong>В. п. без предлога</strong> (<em>вижу брата</em>).</p>
+            <p style="color: var(--text-body);"><strong>Переходные</strong> — требуют <strong>В. п. без предлога</strong> (<em>вижу брата</em>).</p>
             <p style="margin-bottom: 4px; font-size: 13.5px;"><strong>2 случая с Р. п.</strong> (глагол остаётся переходным):</p>
             <ol style="margin: 0; padding-left: 18px; font-size: 13.5px;">
               <li>С частицей <strong class="recall">не</strong> (<em>не люблю молока</em>).</li>
@@ -204,7 +204,7 @@ window.registerTopic({
 
           <div class="subcard">
             <div class="subcard-title">Возвратные глаголы (-ся / -сь)</div>
-            <p style="color: var(--color-neg); font-weight: 700; margin-bottom: 6px;">Все возвратные глаголы — НЕПЕРЕХОДНЫЕ!</p>
+            <p style="color: var(--semantic-danger); font-weight: 700; margin-bottom: 6px;">Все возвратные глаголы — НЕПЕРЕХОДНЫЕ!</p>
             <ul style="margin: 0; padding-left: 18px; font-size: 13.5px;">
               <li>возвратное действие (<em>купаться, одеваться</em>)</li>
               <li>взаимное действие (<em>обниматься, целоваться</em>)</li>
@@ -216,7 +216,7 @@ window.registerTopic({
 
         <div class="subcard" style="margin-bottom: 14px;">
           <div class="subcard-title">Безличные глаголы</div>
-          <p style="margin: 0; color: var(--color-ink-2); font-size: 14px;">
+          <p style="margin: 0; color: var(--text-body); font-size: 14px;">
             Действие совершается само по себе, без действующего лица (природа / состояние человека): <em class="recall">смеркается, светает, не спится</em>.<br>
             Личный глагол может стать безличным: <em>Цветок хорошо пахнет</em> (личн.) → <em>В комнате приятно пахнет цветами</em> (безличн.).
           </p>
@@ -225,14 +225,14 @@ window.registerTopic({
         <div class="grid-2">
           <div class="subcard">
             <div class="subcard-title">Недостаточные глаголы</div>
-            <p style="margin: 0; color: var(--color-ink-2); font-size: 13.5px;">
+            <p style="margin: 0; color: var(--text-body); font-size: 13.5px;">
               • <strong>Нет 1-го лица ед. ч.:</strong> <em class="recall">победить, убедить, чудить, дудеть, дерзить</em>.<br>
               • <strong>Нет 1-го и 2-го лица (безличные):</strong> <em class="recall">темнеть, мерцать, смеркаться</em>.
             </p>
           </div>
           <div class="subcard">
             <div class="subcard-title">Избыточные глаголы</div>
-            <p style="margin: 0; color: var(--color-ink-2); font-size: 13.5px;">
+            <p style="margin: 0; color: var(--text-body); font-size: 13.5px;">
               Имеют <strong>две системы</strong> личных форм:<br>
               <em class="recall">брызгать (брызжет / брызгает), полоскать (полощет / полоскает), махать (машет / махает), кудахтать (кудахчет / кудахтает)</em>.
             </p>

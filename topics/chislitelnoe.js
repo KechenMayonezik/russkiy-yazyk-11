@@ -111,15 +111,15 @@ window.registerTopic({
         <div class="grid-3">
           <div class="subcard">
             <div class="subcard-title">После 1</div>
-            <p style="margin: 0; color: var(--color-ink-2);"><strong>И. п. ед. ч.</strong><br><em>один стул</em></p>
+            <p style="margin: 0; color: var(--text-body);"><strong>И. п. ед. ч.</strong><br><em>один стул</em></p>
           </div>
           <div class="subcard">
             <div class="subcard-title">После 2, 3, 4</div>
-            <p style="margin: 0; color: var(--color-ink-2);"><strong class="recall">Р. п. ед. ч.</strong><br><em>два, три, четыре стула</em></p>
+            <p style="margin: 0; color: var(--text-body);"><strong class="recall">Р. п. ед. ч.</strong><br><em>два, три, четыре стула</em></p>
           </div>
           <div class="subcard">
             <div class="subcard-title">От 5 и далее</div>
-            <p style="margin: 0; color: var(--color-ink-2);"><strong class="recall">Р. п. мн. ч.</strong><br><em>пять, двадцать стульев</em></p>
+            <p style="margin: 0; color: var(--text-body);"><strong class="recall">Р. п. мн. ч.</strong><br><em>пять, двадцать стульев</em></p>
           </div>
         </div>
       `
@@ -152,7 +152,7 @@ window.registerTopic({
             • <strong>И. п., В. п.:</strong> <span class="recall">полтора</span> (ж. р. <span class="recall">полторы</span>), <span class="recall">полтораста</span><br>
             • <strong>Р., Д., Т., П. п.:</strong> <span class="recall">пол<strong>у</strong>тора, пол<strong>у</strong>тораста</span>
           </p>
-          <p style="margin: 0; font-size: 13.5px; color: var(--color-muted);"><em>Полтора</em> изменяется по родам: <strong>полтора</strong> дома (м. р.), <strong>полторы</strong> квартиры (ж. р.).</p>
+          <p style="margin: 0; font-size: 13.5px; color: var(--text-muted);"><em>Полтора</em> изменяется по родам: <strong>полтора</strong> дома (м. р.), <strong>полторы</strong> квартиры (ж. р.).</p>
         </div>
       `
     },
@@ -166,11 +166,11 @@ window.registerTopic({
         <div class="grid-2" style="margin-bottom: 14px;">
           <div class="subcard">
             <div class="subcard-title">Склонение «двое»</div>
-            <p style="margin: 0; color: var(--color-ink-2); font-size: 14px;">двое — двоих — двоим — двоих (двое) — двоими — о двоих</p>
+            <p style="margin: 0; color: var(--text-body); font-size: 14px;">двое — двоих — двоим — двоих (двое) — двоими — о двоих</p>
           </div>
           <div class="subcard">
             <div class="subcard-title">Склонение «семеро»</div>
-            <p style="margin: 0; color: var(--color-ink-2); font-size: 14px;">семеро — семерых — семерым — семеро (семерых) — семерыми — о семерых</p>
+            <p style="margin: 0; color: var(--text-body); font-size: 14px;">семеро — семерых — семерым — семеро (семерых) — семерыми — о семерых</p>
           </div>
         </div>
 
@@ -185,7 +185,7 @@ window.registerTopic({
             <li>С <strong>личными местоимениями во мн. ч.</strong>: <em class="recall">нас двое, их трое</em>.</li>
             <li>С <strong>парными предметами</strong>: <em class="recall">двое носков</em>.</li>
           </ol>
-          <p style="margin: 10px 0 0; font-size: 14px; color: var(--color-neg);"><strong>Запрет:</strong> нельзя употреблять с лицами <strong>женского пола</strong> (неправильно: <em>«трое подруг»</em> → правильно: <em>три подруги</em>).</p>
+          <p style="margin: 10px 0 0; font-size: 14px; color: var(--semantic-danger);"><strong>Запрет:</strong> нельзя употреблять с лицами <strong>женского пола</strong> (неправильно: <em>«трое подруг»</em> → правильно: <em>три подруги</em>).</p>
         </div>
 
         <h3>Оба / Обе</h3>

@@ -41,7 +41,7 @@ window.registerTopic({
 
         <h3>3. Отрицательные частицы</h3>
         <div class="subcard">
-          <p style="margin: 0; color: var(--color-ink-2);"><strong><span class="hl recall">не</span></strong> (основное отрицание) и <strong><span class="hl recall">ни</span></strong> (усиление отрицания или обобщение).</p>
+          <p style="margin: 0; color: var(--text-body);"><strong><span class="hl recall">не</span></strong> (основное отрицание) и <strong><span class="hl recall">ни</span></strong> (усиление отрицания или обобщение).</p>
         </div>
       `
     },

@@ -51,7 +51,7 @@ window.registerTopic({
           <div class="box-green">
             <div class="box-title">Приставное Н- у местоимений 3-го лица</div>
             <p style="margin: 0 0 8px; font-size: 14px;">После <strong>непроизводных предлогов</strong> (и <em>вокруг, возле, мимо, напротив, около, среди</em>) к <em>он, она, оно, они</em> прибавляется <strong class="hl recall">н-</strong>: <em>к <strong>н</strong>ему, у <strong>н</strong>её, с <strong>н</strong>ими</em>.</p>
-            <p style="margin: 0; font-size: 13.5px; color: var(--color-muted);"><strong>БЕЗ н-:</strong> после производных предлогов с Д. п. (<em class="recall">благодаря ему, вопреки ей, навстречу им, согласно ему</em>) и после сравнительной степени (<em>выше его</em>).</p>
+            <p style="margin: 0; font-size: 13.5px; color: var(--text-muted);"><strong>БЕЗ н-:</strong> после производных предлогов с Д. п. (<em class="recall">благодаря ему, вопреки ей, навстречу им, согласно ему</em>) и после сравнительной степени (<em>выше его</em>).</p>
           </div>
           <div class="box-purple">
             <div class="box-title">Не путать личные и притяжательные!</div>

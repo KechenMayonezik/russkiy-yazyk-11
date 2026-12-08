@@ -4,8 +4,23 @@ window.registerTopic = function (topic) {
 };
 
 (function () {
-  const STORAGE_MODE = 'ru-almanac-mode';
+  const STORAGE_THEME = 'ru-v2-theme';
   const STORAGE_DONE = 'ru-rules-done';
+  const STORAGE_SCALE = 'ru-v2-font-scale';
+
+  const ICONS = {
+    book: '<svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
+    check: '<svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>',
+    sun: '<svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>',
+    moon: '<svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',
+    eyeOff: '<svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>',
+    chevLeft: '<svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>',
+    chevRight: '<svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>',
+    chevDown: '<svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>'
+  };
+
+  let activeCategoryFilter = 'ALL';
+  let scrollSpyObserver = null;
 
   function getDoneSet() {
     try {
@@ -26,11 +41,7 @@ window.registerTopic = function (topic) {
   }
 
   function escapeHtml(s) {
-    return s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  }
-
-  function pad2(n) {
-    return String(n).padStart(2, '0');
+    return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   }
 
   function getSortedTopics() {
@@ -50,31 +61,53 @@ window.registerTopic = function (topic) {
   function initTheme() {
     const btn = document.getElementById('themeBtn');
 
-    function isCurrentlyDark() {
-      const explicit = document.documentElement.dataset.mode;
+    function isDark() {
+      const explicit = document.documentElement.dataset.theme;
       if (explicit) return explicit === 'dark';
       return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
     }
 
-    function syncLabel() {
-      btn.textContent = isCurrentlyDark() ? 'Светлая' : 'Тёмная';
-      btn.setAttribute('aria-label', isCurrentlyDark() ? 'Переключить на светлую тему' : 'Переключить на тёмную тему');
+    function sync() {
+      const dark = isDark();
+      btn.innerHTML = `${dark ? ICONS.sun : ICONS.moon}<span>${dark ? 'Светлая' : 'Тёмная'}</span>`;
+      btn.setAttribute('aria-label', dark ? 'Включить светлую тему' : 'Включить тёмную тему');
     }
 
-    syncLabel();
+    sync();
     btn.addEventListener('click', () => {
-      const next = isCurrentlyDark() ? 'light' : 'dark';
-      document.documentElement.dataset.mode = next;
-      localStorage.setItem(STORAGE_MODE, next);
-      syncLabel();
+      const next = isDark() ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      localStorage.setItem(STORAGE_THEME, next);
+      sync();
     });
+  }
+
+  function initFontScale() {
+    const steps = [0.92, 1, 1.1, 1.2];
+    let saved = parseFloat(localStorage.getItem(STORAGE_SCALE) || '1');
+    let idx = steps.indexOf(saved);
+    if (idx === -1) idx = 1;
+
+    const decBtns = [...document.querySelectorAll('[data-font-action="dec"]')];
+    const incBtns = [...document.querySelectorAll('[data-font-action="inc"]')];
+
+    function apply() {
+      document.documentElement.style.setProperty('--read-scale', String(steps[idx]));
+      localStorage.setItem(STORAGE_SCALE, String(steps[idx]));
+      decBtns.forEach(b => { b.disabled = idx === 0; });
+      incBtns.forEach(b => { b.disabled = idx === steps.length - 1; });
+    }
+
+    apply();
+    decBtns.forEach(b => b.addEventListener('click', () => { if (idx > 0) { idx--; apply(); } }));
+    incBtns.forEach(b => b.addEventListener('click', () => { if (idx < steps.length - 1) { idx++; apply(); } }));
   }
 
   function initRecall() {
     const btn = document.getElementById('recallBtn');
     btn.addEventListener('click', () => {
       const active = document.body.classList.toggle('recall-mode');
-      btn.classList.toggle('active', active);
+      btn.classList.toggle('btn-active', active);
       btn.setAttribute('aria-pressed', String(active));
       document.querySelectorAll('.recall.revealed').forEach(el => el.classList.remove('revealed'));
     });
@@ -86,11 +119,20 @@ window.registerTopic = function (topic) {
     });
   }
 
-  function initMobileSidebar() {
+  function initDrawer() {
     const sidebar = document.getElementById('sidebar');
     const overlay = document.getElementById('overlay');
     const menuBtn = document.getElementById('menuBtn');
     const closeBtn = document.getElementById('closeSidebarBtn');
+    const mobileSearchBtn = document.getElementById('mobileSearchBtn');
+    const searchInput = document.getElementById('searchInput');
+
+    function open() {
+      sidebar.classList.add('open');
+      overlay.classList.add('open');
+      document.body.classList.add('drawer-open');
+      menuBtn.setAttribute('aria-expanded', 'true');
+    }
 
     function close() {
       sidebar.classList.remove('open');
@@ -100,11 +142,16 @@ window.registerTopic = function (topic) {
     }
 
     menuBtn.addEventListener('click', () => {
-      const opened = sidebar.classList.toggle('open');
-      overlay.classList.toggle('open', opened);
-      document.body.classList.toggle('drawer-open', opened);
-      menuBtn.setAttribute('aria-expanded', String(opened));
+      if (sidebar.classList.contains('open')) close();
+      else open();
     });
+
+    if (mobileSearchBtn) {
+      mobileSearchBtn.addEventListener('click', () => {
+        open();
+        setTimeout(() => { searchInput.focus(); }, 60);
+      });
+    }
 
     if (closeBtn) closeBtn.addEventListener('click', close);
     overlay.addEventListener('click', close);
@@ -116,20 +163,41 @@ window.registerTopic = function (topic) {
     });
   }
 
-  function initBackToTop() {
-    const btn = document.getElementById('backToTop');
-    if (!btn) return;
+  function initScrollEnhancements() {
+    const topBtn = document.getElementById('backToTop');
+    const progressBar = document.getElementById('readProgressBar');
     let ticking = false;
+
     window.addEventListener('scroll', () => {
       if (ticking) return;
       ticking = true;
       requestAnimationFrame(() => {
-        btn.classList.toggle('visible', window.scrollY > 420);
+        const y = window.scrollY;
+        if (topBtn) topBtn.classList.toggle('visible', y > 420);
+        if (progressBar) {
+          const max = document.documentElement.scrollHeight - window.innerHeight;
+          const ratio = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
+          progressBar.style.transform = `scaleX(${ratio})`;
+        }
         ticking = false;
       });
     }, { passive: true });
-    btn.addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    if (topBtn) {
+      topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    }
+  }
+
+  function initKeyboardShortcuts() {
+    const searchInput = document.getElementById('searchInput');
+    document.addEventListener('keydown', (e) => {
+      const tag = (document.activeElement && document.activeElement.tagName) || '';
+      const inInput = tag === 'INPUT' || tag === 'TEXTAREA';
+      if ((e.key === '/' && !inInput) || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k')) {
+        e.preventDefault();
+        searchInput.focus();
+        searchInput.select();
+      }
     });
   }
 
@@ -143,28 +211,48 @@ window.registerTopic = function (topic) {
     });
   }
 
+  function setupScrollSpy() {
+    if (scrollSpyObserver) {
+      scrollSpyObserver.disconnect();
+      scrollSpyObserver = null;
+    }
+    const tocLinks = [...document.querySelectorAll('.toc-list a[data-scroll]')];
+    if (!tocLinks.length || !('IntersectionObserver' in window)) return;
+
+    const linkMap = new Map(tocLinks.map(a => [a.getAttribute('data-scroll'), a]));
+    const sections = [...linkMap.keys()].map(id => document.getElementById(id)).filter(Boolean);
+
+    function setActive(id) {
+      tocLinks.forEach(a => a.classList.toggle('active', a.getAttribute('data-scroll') === id));
+    }
+
+    if (sections[0]) setActive(sections[0].id);
+
+    scrollSpyObserver = new IntersectionObserver((entries) => {
+      const visible = entries.filter(e => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+      if (visible.length) setActive(visible[0].target.id);
+    }, { rootMargin: '-80px 0px -65% 0px', threshold: 0 });
+
+    sections.forEach(sec => scrollSpyObserver.observe(sec));
+  }
+
   function renderSidebar(activeId) {
     const nav = document.getElementById('sidebarNav');
     const topics = getSortedTopics();
     const done = getDoneSet();
     const grouped = groupByCategory(topics);
 
-    let html = `<a href="#home" class="nav-home ${!activeId ? 'active' : ''}"><span>Оглавление</span><span class="nav-num">${pad2(topics.length)}</span></a>`;
-    let globalIdx = 1;
+    let html = `<a href="#home" class="nav-home ${!activeId ? 'active' : ''}">${ICONS.book}<span>Все темы курса</span></a>`;
 
     grouped.forEach((items, cat) => {
-      html += `<div class="nav-category"><div class="nav-cat-title">${escapeHtml(cat)}</div>`;
+      html += `<div class="nav-group"><div class="nav-group-label">${escapeHtml(cat)}</div>`;
       items.forEach(t => {
         const isActive = t.id === activeId;
         const isDone = done.has(t.id);
-        const num = pad2(globalIdx++);
         html += `
-          <a href="#${encodeURIComponent(t.id)}" class="nav-item ${isActive ? 'active' : ''}">
-            <span class="nav-item-label">
-              <span class="nav-num">${num}</span>
-              <span>${escapeHtml(t.title)}</span>
-            </span>
-            ${isDone ? '<span class="nav-check" aria-label="Изучено">OK</span>' : ''}
+          <a href="#${encodeURIComponent(t.id)}" class="nav-link ${isActive ? 'active' : ''}">
+            <span>${escapeHtml(t.title)}</span>
+            ${isDone ? `<span class="nav-done-icon" aria-label="Изучено">${ICONS.check}</span>` : ''}
           </a>`;
       });
       html += `</div>`;
@@ -174,10 +262,8 @@ window.registerTopic = function (topic) {
 
     const total = topics.length;
     const doneCount = topics.filter(t => done.has(t.id)).length;
-    const ratio = total ? doneCount / total : 0;
-    document.getElementById('progressText').textContent = 'Изучено';
-    document.getElementById('progressNum').textContent = `${doneCount} / ${total}`;
-    document.getElementById('progressFill').style.transform = `scaleX(${ratio})`;
+    document.getElementById('progressCount').textContent = `${doneCount} из ${total}`;
+    document.getElementById('progressFill').style.transform = `scaleX(${total ? doneCount / total : 0})`;
   }
 
   function renderHome() {
@@ -185,135 +271,92 @@ window.registerTopic = function (topic) {
     const done = getDoneSet();
     const grouped = groupByCategory(topics);
     const doneCount = topics.filter(t => done.has(t.id)).length;
-    const totalQuiz = topics.reduce((acc, t) => acc + (t.quiz ? t.quiz.length : 0), 0);
-
-    // Find next unstudied topic for the primary action
+    const totalQuiz = topics.reduce((sum, t) => sum + (t.quiz ? t.quiz.length : 0), 0);
     const nextTopic = topics.find(t => !done.has(t.id)) || topics[0];
-    const primaryLabel = doneCount === 0
-      ? 'Начать с первой темы'
-      : doneCount === topics.length
-        ? 'Повторить с начала'
-        : `Продолжить: ${nextTopic.title}`;
 
-    document.getElementById('breadcrumb').innerHTML = `<strong>Оглавление</strong>`;
+    const ctaLabel = doneCount === 0
+      ? `Начать с темы «${nextTopic.title}»`
+      : doneCount === topics.length
+        ? 'Повторить курс с начала'
+        : `Продолжить: «${nextTopic.title}»`;
+
+    document.title = 'Справочник по русскому языку — 11 класс';
+    document.getElementById('breadcrumb').innerHTML = `<strong>Все темы курса</strong>`;
     document.getElementById('recallBtn').style.display = 'none';
     document.body.classList.remove('recall-mode');
-    document.getElementById('recallBtn').classList.remove('active');
+    document.getElementById('recallBtn').classList.remove('btn-active');
 
-    // Quick preview sheet in the hero (first 8 topics in tabular Almanac register)
-    const previewRows = topics.slice(0, 8).map((t, i) => `
-      <tr>
-        <td class="col-num">${pad2(i + 1)}</td>
-        <td><a class="index-link" href="#${encodeURIComponent(t.id)}">${escapeHtml(t.title)}</a></td>
-        <td class="col-right">${done.has(t.id) ? '<span class="state-tag">изучено</span>' : `${(t.sections || []).length} разд.`}</td>
-      </tr>
-    `).join('');
+    const categories = [...grouped.keys()];
+    if (activeCategoryFilter !== 'ALL' && !grouped.has(activeCategoryFilter)) {
+      activeCategoryFilter = 'ALL';
+    }
 
-    // Full catalog grouped by category as printed Almanac tables
-    let globalIdx = 1;
-    let catalogHtml = '';
+    const filterHtml = `
+      <div class="filter-strip" role="tablist" aria-label="Фильтр по разделам">
+        <button type="button" role="tab" aria-selected="${activeCategoryFilter === 'ALL'}" class="filter-pill ${activeCategoryFilter === 'ALL' ? 'active' : ''}" data-cat="ALL">Все разделы (${topics.length})</button>
+        ${categories.map(cat => `
+          <button type="button" role="tab" aria-selected="${activeCategoryFilter === cat}" class="filter-pill ${activeCategoryFilter === cat ? 'active' : ''}" data-cat="${escapeHtml(cat)}">${escapeHtml(cat)}</button>
+        `).join('')}
+      </div>
+    `;
+
+    let sectionsHtml = '';
     grouped.forEach((items, cat) => {
-      const rows = items.map(t => {
-        const num = pad2(globalIdx++);
-        const isDone = done.has(t.id);
-        return `
-          <tr>
-            <td class="col-num">${num}</td>
-            <td>
-              <a class="index-link" href="#${encodeURIComponent(t.id)}">${escapeHtml(t.title)}</a>
-              <span class="index-summary">${escapeHtml(t.summary || '')}</span>
-            </td>
-            <td class="col-right col-hide-sm">${(t.sections || []).length} разд.</td>
-            <td class="col-right col-hide-sm">${(t.quiz || []).length} вопр.</td>
-            <td class="col-right">${isDone ? '<span class="state-tag">изучено</span>' : '—'}</td>
-          </tr>
-        `;
-      }).join('');
-
-      catalogHtml += `
-        <section class="cat-block">
-          <div class="cat-block-head">
+      if (activeCategoryFilter !== 'ALL' && activeCategoryFilter !== cat) return;
+      sectionsHtml += `
+        <section class="catalog-section">
+          <div class="catalog-section-head">
             <h2>${escapeHtml(cat)}</h2>
-            <span class="cat-count">${items.length} тем</span>
+            <span class="catalog-count">${items.length} ${items.length === 1 ? 'тема' : items.length < 5 ? 'темы' : 'тем'}</span>
           </div>
-          <div class="sheet" style="border-top: none; padding-top: var(--space-sm);">
-            <table class="index-table">
-              <thead>
-                <tr>
-                  <th style="width: 44px;">№</th>
-                  <th>Тема и содержание</th>
-                  <th class="col-hide-sm" style="text-align: right;">Блоки</th>
-                  <th class="col-hide-sm" style="text-align: right;">Тест</th>
-                  <th style="text-align: right;">Статус</th>
-                </tr>
-              </thead>
-              <tbody>${rows}</tbody>
-            </table>
+          <div class="topic-list">
+            ${items.map(t => {
+              const isDone = done.has(t.id);
+              return `
+                <a class="topic-row-card" href="#${encodeURIComponent(t.id)}">
+                  <div class="topic-row-top">
+                    <span class="topic-row-title">${escapeHtml(t.title)}</span>
+                    ${isDone ? `<span class="status-pill-done">${ICONS.check}<span>Изучено</span></span>` : ''}
+                  </div>
+                  <p class="topic-row-summary">${escapeHtml(t.summary || '')}</p>
+                  <div class="topic-row-meta">
+                    <span>Разделов: ${(t.sections || []).length}</span>
+                    <span>Вопросов: ${(t.quiz || []).length}</span>
+                  </div>
+                </a>`;
+            }).join('')}
           </div>
         </section>
       `;
     });
 
     document.getElementById('app').innerHTML = `
-      <section class="home-stage">
-        <div class="home-lead">
-          <h1>Справочник по русскому языку</h1>
-          <p>Полный курс правил, таблиц и исключений 11 класса для быстрого чтения и проверки памяти.</p>
-          <div class="home-actions">
-            ${nextTopic ? `<a class="btn btn--primary" href="#${encodeURIComponent(nextTopic.id)}">${escapeHtml(primaryLabel)}</a>` : ''}
-            <button type="button" class="btn btn--secondary" id="jumpCatalogBtn">Ко всему оглавлению</button>
-          </div>
+      <section class="home-header">
+        <h1>Справочник по русскому языку</h1>
+        <p class="home-lead">Конспекты, таблицы, исключения и самопроверка за курс 11 класса. Выбери раздел ниже или нажми <code>/</code> для быстрого поиска по правилам.</p>
+        <div class="home-cta-row">
+          ${nextTopic ? `<a class="btn btn-primary" href="#${encodeURIComponent(nextTopic.id)}">${escapeHtml(ctaLabel)}</a>` : ''}
         </div>
-
-        <div class="sheet">
-          <div class="sheet-head">
-            <h2 class="sheet-title">Первые разделы курса</h2>
-            <span class="sheet-meta">11 класс</span>
-          </div>
-          <table class="index-table">
-            <thead>
-              <tr>
-                <th>№</th>
-                <th>Тема</th>
-                <th style="text-align: right;">Объём</th>
-              </tr>
-            </thead>
-            <tbody>${previewRows}</tbody>
-          </table>
+        <div class="home-summary-bar" aria-label="Статистика справочника">
+          <div class="summary-item"><span class="summary-value">${topics.length}</span><span class="summary-label">тем в базе</span></div>
+          <div class="summary-item"><span class="summary-value">${grouped.size}</span><span class="summary-label">разделов программы</span></div>
+          <div class="summary-item"><span class="summary-value">${totalQuiz}</span><span class="summary-label">вопросов самопроверки</span></div>
+          <div class="summary-item"><span class="summary-value">${doneCount} / ${topics.length}</span><span class="summary-label">отмечено изученными</span></div>
         </div>
       </section>
-
-      <section class="band--ink" aria-label="Сводка по базе правил">
-        <div class="ledger-grid">
-          <div class="ledger-cell">
-            <div class="ledger-num">${topics.length}</div>
-            <div class="ledger-label">Тем в справочнике</div>
-          </div>
-          <div class="ledger-cell">
-            <div class="ledger-num">${grouped.size}</div>
-            <div class="ledger-label">Разделов программы</div>
-          </div>
-          <div class="ledger-cell">
-            <div class="ledger-num">${totalQuiz}</div>
-            <div class="ledger-label">Вопросов самопроверки</div>
-          </div>
-          <div class="ledger-cell">
-            <div class="ledger-num">${doneCount}/${topics.length}</div>
-            <div class="ledger-label">Отмечено изученными</div>
-          </div>
-        </div>
-      </section>
-
-      <div id="fullCatalog">${catalogHtml}</div>
+      ${filterHtml}
+      ${sectionsHtml}
     `;
 
-    const jumpBtn = document.getElementById('jumpCatalogBtn');
-    if (jumpBtn) {
-      jumpBtn.addEventListener('click', () => {
-        document.getElementById('fullCatalog').scrollIntoView({ behavior: 'smooth' });
+    document.querySelectorAll('.filter-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        activeCategoryFilter = pill.getAttribute('data-cat');
+        renderHome();
       });
-    }
-    wrapTables();
+    });
+
+    const bar = document.getElementById('readProgressBar');
+    if (bar) bar.style.transform = 'scaleX(0)';
   }
 
   function renderTopic(topicId) {
@@ -328,28 +371,52 @@ window.registerTopic = function (topic) {
     const done = getDoneSet();
     const isDone = done.has(topic.id);
 
+    document.title = `${topic.title} — Русский язык, 11 класс`;
     document.getElementById('breadcrumb').innerHTML =
-      `<a href="#home">Оглавление</a> / ${escapeHtml(topic.category || 'Правила')} / <strong>${escapeHtml(topic.title)}</strong>`;
+      `<a href="#home">Все темы</a><span class="crumb-sep" aria-hidden="true">/</span><span>${escapeHtml(topic.category || 'Правила')}</span><span class="crumb-sep" aria-hidden="true">/</span><strong>${escapeHtml(topic.title)}</strong>`;
     document.getElementById('recallBtn').style.display = 'inline-flex';
 
-    const tocHtml = (topic.sections || []).map((s, i) =>
-      `<a href="javascript:void(0)" data-scroll="sec-${s.id}"><span class="toc-num">${pad2(i + 1)}</span><span>${escapeHtml(s.shortTitle || s.title)}</span></a>`
-    ).join('') + (topic.quiz && topic.quiz.length
-      ? `<a href="javascript:void(0)" data-scroll="sec-quiz"><span class="toc-num">${pad2((topic.sections || []).length + 1)}</span><span>Самопроверка</span></a>`
-      : '');
+    const tocEntries = (topic.sections || []).map(s => ({
+      id: `sec-${s.id}`,
+      label: s.shortTitle || s.title
+    }));
+    if (topic.quiz && topic.quiz.length) {
+      tocEntries.push({ id: 'sec-quiz', label: 'Быстрая самопроверка' });
+    }
 
-    const sectionsHtml = (topic.sections || []).map((s, i) => `
-      <section class="card" id="sec-${s.id}">
-        <h2><span class="section-num">${pad2(i + 1)}</span><span>${escapeHtml(s.title)}</span></h2>
+    const tocDesktopHtml = `
+      <aside class="toc-aside" aria-label="Оглавление конспекта">
+        <div class="toc-heading">На этой странице</div>
+        <ul class="toc-list">
+          ${tocEntries.map(item => `<li><a href="javascript:void(0)" data-scroll="${item.id}">${escapeHtml(item.label)}</a></li>`).join('')}
+        </ul>
+      </aside>
+    `;
+
+    const tocMobileHtml = `
+      <details class="mobile-toc">
+        <summary><span>Содержание конспекта (${tocEntries.length})</span>${ICONS.chevDown}</summary>
+        <div class="mobile-toc-list">
+          ${tocEntries.map(item => `<a href="javascript:void(0)" data-scroll="${item.id}">${escapeHtml(item.label)}</a>`).join('')}
+        </div>
+      </details>
+    `;
+
+    const sectionsHtml = (topic.sections || []).map(s => `
+      <section class="doc-section" id="sec-${s.id}">
+        <h2>${escapeHtml(s.title)}</h2>
         ${s.html}
       </section>
     `).join('');
 
     const quizHtml = (topic.quiz && topic.quiz.length) ? `
-      <section class="card" id="sec-quiz">
-        <h2><span class="section-num">${pad2((topic.sections || []).length + 1)}</span><span>Быстрая самопроверка</span></h2>
+      <section class="doc-section" id="sec-quiz">
+        <div class="quiz-head">
+          <h2>Быстрая самопроверка</h2>
+          <button type="button" class="btn" id="toggleAllQuizBtn">Раскрыть все</button>
+        </div>
         ${topic.quiz.map((item, i) => `
-          <details>
+          <details class="quiz-item">
             <summary>${i + 1}. ${item.q}</summary>
             <div class="quiz-answer">${item.a}</div>
           </details>
@@ -361,53 +428,81 @@ window.registerTopic = function (topic) {
     const nextTopic = idx < topics.length - 1 ? topics[idx + 1] : null;
     const footerNav = (prevTopic || nextTopic) ? `
       <nav class="topic-footer-nav" aria-label="Переход между темами">
-        ${prevTopic ? `<a class="nav-card-btn prev" href="#${encodeURIComponent(prevTopic.id)}"><small>Предыдущая тема</small><strong>${escapeHtml(prevTopic.title)}</strong></a>` : '<div></div>'}
-        ${nextTopic ? `<a class="nav-card-btn next" href="#${encodeURIComponent(nextTopic.id)}"><small>Следующая тема</small><strong>${escapeHtml(nextTopic.title)}</strong></a>` : ''}
+        ${prevTopic ? `<a class="pager-link prev" href="#${encodeURIComponent(prevTopic.id)}"><span class="pager-dir">${ICONS.chevLeft}<span>Предыдущая тема</span></span><span class="pager-title">${escapeHtml(prevTopic.title)}</span></a>` : '<div></div>'}
+        ${nextTopic ? `<a class="pager-link next" href="#${encodeURIComponent(nextTopic.id)}"><span class="pager-dir"><span>Следующая тема</span>${ICONS.chevRight}</span><span class="pager-title">${escapeHtml(nextTopic.title)}</span></a>` : ''}
       </nav>
     ` : '';
 
     document.getElementById('app').innerHTML = `
-      <div class="recall-banner" role="status">
-        <strong>Режим повторения включён:</strong> ключевые слова, примеры и окончания скрыты. Вспомни ответ и нажми на скрытый фрагмент, чтобы открыть его.
-      </div>
-
-      <section class="topic-hero">
-        <div class="topic-hero-top">
-          <div>
-            <div class="topic-meta-line">Тема ${pad2(idx + 1)} из ${pad2(topics.length)}, ${escapeHtml(topic.category || 'Правила')}</div>
-            <h1>${escapeHtml(topic.title)}</h1>
+      <div class="reading-grid">
+        <article class="article-col">
+          <div class="recall-banner" role="status">
+            <span><strong>Режим повторения включён:</strong> ключевые правила, примеры и окончания скрыты. Нажимай на скрытые фрагменты, чтобы проверить себя.</span>
+            <button type="button" class="btn" id="revealAllBtn">Показать всё</button>
           </div>
-          <button type="button" class="btn ${isDone ? 'btn-done' : ''}" id="toggleDoneBtn">
-            ${isDone ? 'Изучено' : 'Отметить изученной'}
-          </button>
-        </div>
-        ${topic.definitionHtml ? `<p class="definition">${topic.definitionHtml}</p>` : ''}
-      </section>
 
-      <nav class="toc-pills" aria-label="Разделы темы">${tocHtml}</nav>
+          <header class="topic-header">
+            <div class="topic-header-top">
+              <h1>${escapeHtml(topic.title)}</h1>
+              <button type="button" class="btn ${isDone ? 'btn-done' : ''}" id="toggleDoneBtn">
+                ${isDone ? `${ICONS.check}<span>Изучено</span>` : 'Отметить изученной'}
+              </button>
+            </div>
+            ${topic.definitionHtml ? `<p class="definition-box">${topic.definitionHtml}</p>` : ''}
+          </header>
 
-      ${sectionsHtml}
-      ${quizHtml}
-      ${footerNav}
+          ${tocMobileHtml}
+          ${sectionsHtml}
+          ${quizHtml}
+          ${footerNav}
+        </article>
+        ${tocDesktopHtml}
+      </div>
     `;
 
-    document.querySelectorAll('.toc-pills a[data-scroll]').forEach(a => {
+    document.querySelectorAll('a[data-scroll]').forEach(a => {
       a.addEventListener('click', () => {
         const el = document.getElementById(a.getAttribute('data-scroll'));
         if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        const mob = a.closest('details.mobile-toc');
+        if (mob) mob.open = false;
       });
     });
 
-    document.getElementById('toggleDoneBtn').addEventListener('click', () => {
-      const set = getDoneSet();
-      if (set.has(topic.id)) set.delete(topic.id);
-      else set.add(topic.id);
-      saveDoneSet(set);
-      renderSidebar(topic.id);
-      renderTopic(topic.id);
-    });
+    const doneBtn = document.getElementById('toggleDoneBtn');
+    if (doneBtn) {
+      doneBtn.addEventListener('click', () => {
+        const set = getDoneSet();
+        if (set.has(topic.id)) set.delete(topic.id);
+        else set.add(topic.id);
+        saveDoneSet(set);
+        renderSidebar(topic.id);
+        renderTopic(topic.id);
+      });
+    }
+
+    const revealAllBtn = document.getElementById('revealAllBtn');
+    if (revealAllBtn) {
+      revealAllBtn.addEventListener('click', () => {
+        const hidden = [...document.querySelectorAll('.recall')];
+        const anyHidden = hidden.some(el => !el.classList.contains('revealed'));
+        hidden.forEach(el => el.classList.toggle('revealed', anyHidden));
+        revealAllBtn.textContent = anyHidden ? 'Скрыть обратно' : 'Показать всё';
+      });
+    }
+
+    const toggleQuizBtn = document.getElementById('toggleAllQuizBtn');
+    if (toggleQuizBtn) {
+      toggleQuizBtn.addEventListener('click', () => {
+        const items = [...document.querySelectorAll('.quiz-item')];
+        const anyClosed = items.some(d => !d.open);
+        items.forEach(d => { d.open = anyClosed; });
+        toggleQuizBtn.textContent = anyClosed ? 'Свернуть все' : 'Раскрыть все';
+      });
+    }
 
     wrapTables();
+    setupScrollSpy();
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
 
@@ -434,8 +529,8 @@ window.registerTopic = function (topic) {
       const lower = fullText.toLowerCase();
       const pos = lower.indexOf(q);
       if (pos !== -1) {
-        const start = Math.max(0, pos - 65);
-        const end = Math.min(fullText.length, pos + q.length + 115);
+        const start = Math.max(0, pos - 70);
+        const end = Math.min(fullText.length, pos + q.length + 120);
         let snippet = (start > 0 ? '…' : '') + escapeHtml(fullText.slice(start, end)) + (end < fullText.length ? '…' : '');
         const re = new RegExp(`(${q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
         snippet = snippet.replace(re, '<mark>$1</mark>');
@@ -448,26 +543,32 @@ window.registerTopic = function (topic) {
 
     const listHtml = matches.length
       ? matches.map(m => `
-          <a class="search-result-card" href="#${encodeURIComponent(m.topic.id)}">
+          <a class="search-result-item" href="#${encodeURIComponent(m.topic.id)}">
             <div class="search-result-cat">${escapeHtml(m.topic.category || 'Правила')}</div>
             <div class="search-result-title">${escapeHtml(m.topic.title)}</div>
             <p class="search-result-snippet">${m.snippet}</p>
           </a>`).join('')
-      : `<div class="sheet"><p style="margin:0; color: var(--color-muted);">По запросу «${escapeHtml(query)}» совпадений не найдено.</p></div>`;
+      : `<div class="empty-state">
+           <h3>Ничего не нашлось по запросу «${escapeHtml(query)}»</h3>
+           <p>Попробуй ввести корень правила, часть речи или пример (например: «причастие», «вследствие», «чередование», «тире»).</p>
+           <button type="button" class="btn" id="emptyResetBtn">Вернуться к темам</button>
+         </div>`;
 
     document.getElementById('app').innerHTML = `
-      <div class="search-results-header">
-        <h2 style="margin:0;">Результаты поиска (${matches.length})</h2>
-        <button type="button" class="btn" id="clearSearchBtn">Сбросить</button>
+      <div class="search-results-head">
+        <h2>Результаты поиска (${matches.length})</h2>
+        <button type="button" class="btn" id="clearSearchBtn">Сбросить поиск</button>
       </div>
       ${listHtml}
     `;
 
-    document.getElementById('clearSearchBtn').addEventListener('click', () => {
-      const input = document.getElementById('searchInput');
-      input.value = '';
+    const clear = () => {
+      document.getElementById('searchInput').value = '';
       route();
-    });
+    };
+    document.getElementById('clearSearchBtn').addEventListener('click', clear);
+    const emptyReset = document.getElementById('emptyResetBtn');
+    if (emptyReset) emptyReset.addEventListener('click', clear);
   }
 
   function route() {
@@ -483,9 +584,11 @@ window.registerTopic = function (topic) {
 
   document.addEventListener('DOMContentLoaded', () => {
     initTheme();
+    initFontScale();
     initRecall();
-    initMobileSidebar();
-    initBackToTop();
+    initDrawer();
+    initScrollEnhancements();
+    initKeyboardShortcuts();
 
     const searchInput = document.getElementById('searchInput');
     searchInput.addEventListener('input', () => {
