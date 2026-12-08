@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Справочник правил русского языка за курс 11 класса: фонетика, лексика, морфемика, орфография, морфология, синтаксис, пунктуация и стилистика.">
+  <meta name="theme-color" content="#c5cad3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1b2029" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Русский 11 кл.">
+  <title>Справочник по русскому языку — 11 класс</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23e8ecf1'/%3E%3Crect width='64' height='8' fill='%23a81e52'/%3E%3Ctext x='32' y='46' text-anchor='middle' font-family='Georgia,serif' font-size='30' font-weight='700' fill='%2319222d'%3E%D0%90%D1%8F%3C/text%3E%3C/svg%3E">
+  <script>
+    (function () {
+      var m = localStorage.getItem('ru-almanac-mode');
+      if (m === 'dark' || m === 'light') document.documentElement.dataset.mode = m;
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;1,7..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="overlay" id="overlay"></div>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Навигация по справочнику">
+      <div class="sidebar-header">
+        <div class="sidebar-header-row">
+          <a href="#home" class="brand" aria-label="Справочник по русскому языку — на главную">
+            <span>Русский язык</span>
+            <span class="brand-edition">11 кл.</span>
+          </a>
+          <button type="button" class="sidebar-close" id="closeSidebarBtn" aria-label="Закрыть меню">Закрыть</button>
+        </div>
+        <span class="brand-sub">Справочник правил и конспектов</span>
+      </div>
+
+      <div class="search-wrap">
+        <input type="search" id="searchInput" name="q" class="search-input" placeholder="Поиск по всем темам" aria-label="Поиск по всем темам" autocomplete="off">
+      </div>
+
+      <nav class="sidebar-nav" id="sidebarNav" aria-label="Оглавление справочника"></nav>
+
+      <div class="sidebar-footer">
+        <div class="progress-row">
+          <span id="progressText">Изучено</span>
+          <span class="progress-num" id="progressNum">0 / 0</span>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="menu-btn" id="menuBtn" aria-label="Открыть оглавление" aria-expanded="false">Меню</button>
+          <div class="breadcrumb" id="breadcrumb"><strong>Оглавление</strong></div>
+        </div>
+        <div class="controls">
+          <button type="button" class="btn" id="recallBtn" style="display:none;" aria-pressed="false">Повторение</button>
+          <button type="button" class="btn" id="themeBtn">Тёмная</button>
+          <button type="button" class="btn btn-print" onclick="window.print()">Печать</button>
+        </div>
+      </header>
+
+      <main class="content" id="app"></main>
+    </div>
+  </div>
+
+  <button type="button" class="back-to-top" id="backToTop" aria-label="Вернуться к началу страницы">Наверх</button>
+
+  <script src="app.js"></script>
+
+  <script src="topics/fonetika.js"></script>
+  <script src="topics/leksika.js"></script>
+  <script src="topics/morfemika.js"></script>
+  <script src="topics/orfografiya.js"></script>
+  <script src="topics/suschestvitelnoe.js"></script>
+  <script src="topics/prilagatelnoe.js"></script>
+  <script src="topics/chislitelnoe.js"></script>
+  <script src="topics/mestoimenie.js"></script>
+  <script src="topics/glagol.js"></script>
+  <script src="topics/prichastie.js"></script>
+  <script src="topics/deeprichastie.js"></script>
+  <script src="topics/narechie.js"></script>
+  <script src="topics/predlog.js"></script>
+  <script src="topics/soyuz.js"></script>
+  <script src="topics/chastitsa.js"></script>
+  <script src="topics/mezhdometie.js"></script>
+  <script src="topics/prostoe-predlozhenie.js"></script>
+  <script src="topics/oslozhnennoe-predlozhenie.js"></script>
+  <script src="topics/slozhnoe-predlozhenie.js"></script>
+  <script src="topics/chuzhaya-rech.js"></script>
+  <script src="topics/stili-i-tipy-rechi.js"></script>
+</body>
+</html>

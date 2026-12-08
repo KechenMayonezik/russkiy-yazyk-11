@@ -1,0 +1,161 @@
+/* Hallmark tokens · theme: almanac · modes: light+dark */
+:root {
+  color-scheme: light dark;
+
+  /* Paper & ink (Almanac slate stock, hue 245) */
+  --color-paper: oklch(84% 0.012 245);
+  --color-paper-2: oklch(81% 0.012 245);
+  --color-paper-3: oklch(77% 0.012 245);
+  --color-sheet: oklch(93.5% 0.008 245);
+  --color-sheet-alt: oklch(90% 0.010 245);
+
+  --color-ink: oklch(16% 0.020 245);
+  --color-ink-2: oklch(24% 0.018 245);
+  --color-muted: oklch(38% 0.016 245);
+
+  --color-rule: oklch(73% 0.013 240);
+  --color-rule-2: oklch(32% 0.018 240);
+
+  /* Accent (sea-chart magenta, hue 350, kept under 5% footprint) */
+  --color-accent: oklch(45% 0.180 350);
+  --color-accent-2: oklch(37% 0.160 350);
+  --color-accent-ink: oklch(97% 0.006 245);
+  --color-focus: oklch(46% 0.190 350);
+
+  /* Semantic inks & ruled tints (restrained editorial register) */
+  --color-pos: oklch(38% 0.105 155);
+  --color-pos-tint: oklch(91% 0.022 155);
+  --color-info: oklch(36% 0.110 250);
+  --color-info-tint: oklch(90.5% 0.020 250);
+  --color-alt: oklch(39% 0.115 295);
+  --color-alt-tint: oklch(90.5% 0.020 295);
+  --color-warn: oklch(40% 0.105 70);
+  --color-warn-tint: oklch(92% 0.028 75);
+  --color-neg: oklch(43% 0.150 20);
+  --color-neg-tint: oklch(91.5% 0.024 20);
+
+  /* Overlay */
+  --color-scrim: oklch(14% 0.018 245 / 0.45);
+  --color-selection: oklch(45% 0.180 350 / 0.18);
+
+  /* Typography (Almanac grotesk + optical serif + IBM Plex Mono, with native Cyrillic) */
+  --font-display: "Hanken Grotesk", "Golos Text", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Newsreader", "Literata", ui-serif, Georgia, serif;
+  --font-outlier: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  --body-weight: 400;
+  --display-weight: 600;
+  --tracking-display: -0.02em;
+  --tracking-hero: -0.035em;
+
+  /* Type scale (1.25 from 16px) */
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9rem;
+  --text-base: 1rem;
+  --text-lead: 1.1875rem;
+  --text-h3: 1.125rem;
+  --text-h2: 1.45rem;
+  --text-display-s: clamp(1.75rem, 2.8vw, 2.35rem);
+  --text-display: clamp(2.15rem, 4.2vw, 3.25rem);
+
+  /* Spacing scale */
+  --space-3xs: 2px;
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+
+  /* Surfaces & geometry */
+  --radius-card: 0px;
+  --radius-pill: 2px;
+  --rule-hair: 1px;
+  --rule-bar: 2px;
+  --shadow-card: none;
+  --sidebar-w: 280px;
+  --container-max: 960px;
+
+  /* Motion */
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-in-out: cubic-bezier(0.45, 0, 0.55, 1);
+
+  /* Z-index ladder */
+  --z-base: 1;
+  --z-raised: 10;
+  --z-sticky: 200;
+  --z-sticky-nav: 300;
+  --z-modal: 400;
+}
+
+/* Re-derived Dark Mode (Almanac hue 245 / 350, lighter elevation steps, no shadows) */
+[data-mode="dark"] {
+  --color-paper: oklch(15% 0.014 245);
+  --color-paper-2: oklch(18.5% 0.014 245);
+  --color-paper-3: oklch(22% 0.014 245);
+  --color-sheet: oklch(19% 0.015 245);
+  --color-sheet-alt: oklch(22.5% 0.015 245);
+
+  --color-ink: oklch(93% 0.010 245);
+  --color-ink-2: oklch(84% 0.010 245);
+  --color-muted: oklch(66% 0.012 245);
+
+  --color-rule: oklch(28% 0.014 240);
+  --color-rule-2: oklch(56% 0.016 240);
+
+  --color-accent: oklch(64% 0.150 350);
+  --color-accent-2: oklch(70% 0.145 350);
+  --color-accent-ink: oklch(14% 0.014 245);
+  --color-focus: oklch(68% 0.165 350);
+
+  --color-pos: oklch(72% 0.100 155);
+  --color-pos-tint: oklch(22% 0.028 155);
+  --color-info: oklch(72% 0.100 250);
+  --color-info-tint: oklch(22% 0.028 250);
+  --color-alt: oklch(73% 0.105 295);
+  --color-alt-tint: oklch(22% 0.028 295);
+  --color-warn: oklch(76% 0.105 75);
+  --color-warn-tint: oklch(23% 0.032 75);
+  --color-neg: oklch(72% 0.125 20);
+  --color-neg-tint: oklch(22% 0.030 20);
+
+  --color-scrim: oklch(8% 0.014 245 / 0.65);
+  --color-selection: oklch(64% 0.150 350 / 0.28);
+  --body-weight: 350;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-mode]) {
+    --color-paper: oklch(15% 0.014 245);
+    --color-paper-2: oklch(18.5% 0.014 245);
+    --color-paper-3: oklch(22% 0.014 245);
+    --color-sheet: oklch(19% 0.015 245);
+    --color-sheet-alt: oklch(22.5% 0.015 245);
+    --color-ink: oklch(93% 0.010 245);
+    --color-ink-2: oklch(84% 0.010 245);
+    --color-muted: oklch(66% 0.012 245);
+    --color-rule: oklch(28% 0.014 240);
+    --color-rule-2: oklch(56% 0.016 240);
+    --color-accent: oklch(64% 0.150 350);
+    --color-accent-2: oklch(70% 0.145 350);
+    --color-accent-ink: oklch(14% 0.014 245);
+    --color-focus: oklch(68% 0.165 350);
+    --color-pos: oklch(72% 0.100 155);
+    --color-pos-tint: oklch(22% 0.028 155);
+    --color-info: oklch(72% 0.100 250);
+    --color-info-tint: oklch(22% 0.028 250);
+    --color-alt: oklch(73% 0.105 295);
+    --color-alt-tint: oklch(22% 0.028 295);
+    --color-warn: oklch(76% 0.105 75);
+    --color-warn-tint: oklch(23% 0.032 75);
+    --color-neg: oklch(72% 0.125 20);
+    --color-neg-tint: oklch(22% 0.030 20);
+    --color-scrim: oklch(8% 0.014 245 / 0.65);
+    --color-selection: oklch(64% 0.150 350 / 0.28);
+    --body-weight: 350;
+  }
+}
